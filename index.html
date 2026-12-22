@@ -211,7 +211,7 @@ body.night .chip:not([aria-pressed=true]),body.night .tab[aria-selected=true]{ba
 footer{background:var(--ink);color:var(--bg)}
 footer .wrap{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(36px,4vw,56px)}
 footer h2{font-size:clamp(44px,7.5vw,96px);line-height:.92;max-width:13ch}
-.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink));padding-top:22px}
+.contact{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink));padding-top:22px}
 .contact span{display:block;font-size:14px;opacity:.7}
 .contact a{font-size:18px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 .contact a:hover{text-decoration:underline}
@@ -222,6 +222,7 @@ footer small{display:block;margin-top:44px;opacity:.65;font-size:13px}
 @media(max-width:900px){
   .lede,.sec{grid-template-columns:minmax(0,1fr)}
   nav .links{gap:16px}
+  .contact{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
   body{font-size:16px}
@@ -290,6 +291,7 @@ footer small{display:block;margin-top:44px;opacity:.65;font-size:13px}
       <div class="ctas">
         <a class="btn main" href="Rodrigo_Afonso_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
         <a class="btn" href="https://www.linkedin.com/in/rodrigo-miguel-afonso" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="https://github.com/rodrigoafonsogit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </div>
@@ -385,7 +387,7 @@ footer small{display:block;margin-top:44px;opacity:.65;font-size:13px}
           <li><strong>Simple by design</strong>No login and no backend. Everything is saved on the phone.</li>
         </ul>
         <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span><span class="tag">Vercel</span></div>
-        <div class="ctas"><a class="btn main" href="https://workout-pai.vercel.app/" target="_blank" rel="noopener noreferrer">Open the app</a></div>
+        <div class="ctas"><a class="btn main" href="https://workout-pai.vercel.app/" target="_blank" rel="noopener noreferrer">Open the app</a><a class="btn" href="https://github.com/rodrigoafonsogit" target="_blank" rel="noopener noreferrer">All projects on GitHub</a></div>
       </div>
       <a class="phone" href="https://workout-pai.vercel.app/" aria-label="Open Treino do Pai" target="_blank" rel="noopener noreferrer">
         <span class="notch"></span>
@@ -406,6 +408,7 @@ footer small{display:block;margin-top:44px;opacity:.65;font-size:13px}
       <div><span>Email</span><a href="mailto:rodrigoafonso.profissional@gmail.com">rodrigoafonso.profissional@gmail.com</a><br><button class="copy" id="copy" type="button">Copy email</button></div>
       <div><span>Phone</span><a href="tel:+351915043950">+351 915 043 950</a></div>
       <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/rodrigo-miguel-afonso" target="_blank" rel="noopener noreferrer">rodrigo-miguel-afonso</a></div>
+      <div><span>GitHub</span><a href="https://github.com/rodrigoafonsogit" target="_blank" rel="noopener noreferrer">rodrigoafonsogit</a></div>
     </div>
     <small>Rodrigo Afonso, Lisbon, 2026</small>
   </div>
