@@ -193,6 +193,30 @@ body[data-scene=exact] .part{animation-play-state:running}
 body[data-scene=exact] .scene.exact{opacity:1}
 @media(max-width:700px){.gate{left:70%}.spc{top:10vh;height:24vh}}
 @media(prefers-reduced-motion:reduce){.part{animation:none!important}.part:nth-of-type(2){transform:translateX(20vw)}.part:nth-of-type(3){transform:translateX(45vw)}.part:nth-of-type(4){transform:translateX(75vw)}}
+/* Construction site scene: blueprint grid, hills, tower crane and a building going up */
+.scene.site{background:radial-gradient(ellipse at 70% 110%,#14424d 0%,#08202b 52%,#040e14 100%)}
+.scene.site::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,rgba(120,200,220,.07) 0 1px,transparent 1px 120px),
+  repeating-linear-gradient(90deg,rgba(120,200,220,.07) 0 1px,transparent 1px 120px),
+  repeating-linear-gradient(0deg,rgba(120,200,220,.03) 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(90deg,rgba(120,200,220,.03) 0 1px,transparent 1px 24px)}
+.hills{position:absolute;left:0;bottom:6vh;width:100%;height:30vh}
+.ground{position:absolute;left:0;right:0;bottom:0;height:6vh;background:#030a10;border-top:2px solid rgba(120,200,220,.3)}
+.works{position:absolute;right:3vw;bottom:6vh;height:86vh;aspect-ratio:760/800;fill:none;stroke:rgba(120,200,220,.3);stroke-width:2}
+.works .thin{stroke:rgba(120,200,220,.17);stroke-width:1.5}
+.works .plan{stroke:rgba(127,227,234,.3);stroke-width:1.5;stroke-dasharray:7 7}
+.works .slab{fill:rgba(120,200,220,.12)}
+.works .load{fill:rgba(127,227,234,.22);stroke:rgba(127,227,234,.6)}
+.works .lamp{fill:#7fe3ea;stroke:none;animation:lamp 2.4s ease-in-out infinite paused}
+.trolley{animation:trolley 16s ease-in-out infinite alternate paused}
+.sway{transform-origin:0 152px;animation:sway 4s ease-in-out infinite alternate paused}
+@keyframes trolley{from{transform:translateX(410px)}to{transform:translateX(670px)}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes lamp{0%,100%{opacity:.25}50%{opacity:1}}
+body[data-scene=site] .trolley,body[data-scene=site] .sway,body[data-scene=site] .lamp{animation-play-state:running}
+body[data-scene=site] .scene.site{opacity:1}
+@media(max-width:700px){.works{height:70vh;right:-8vw}.hills{height:20vh}}
+@media(prefers-reduced-motion:reduce){.trolley,.sway,.lamp{animation:none!important}.trolley{transform:translateX(540px)}}
 body.night{--bg:#06131a;--ink:#eef4f6;--mute:#b4c4cc;--line:rgba(255,255,255,.16);--soft:rgba(255,255,255,.08);
   --acc:#43b9c2;--onacc:#06131a;--accsoft:rgba(67,185,194,.2);background:transparent;color:var(--ink)}
 body[data-scene=lavenue] .scene.lavenue,body[data-scene=eid] .scene.eid{opacity:1}
@@ -252,6 +276,14 @@ footer small{display:block;margin-top:44px;opacity:.65;font-size:13px}
   <div class="belt"><div class="gate"></div>
     <i class="part" style="animation-delay:0s"></i><i class="part" style="animation-delay:-1.75s"></i><i class="part" style="animation-delay:-3.5s"></i><i class="part" style="animation-delay:-5.25s"></i><i class="part" style="animation-delay:-7s"></i><i class="part" style="animation-delay:-8.75s"></i><i class="part" style="animation-delay:-10.5s"></i><i class="part" style="animation-delay:-12.25s"></i>
   </div>
+</div>
+<div class="scene site" aria-hidden="true">
+  <svg class="hills" viewBox="0 0 1200 240" preserveAspectRatio="none">
+    <path fill="rgba(120,200,220,.05)" d="M0 150 L120 96 L210 128 L330 40 L400 84 L470 62 L600 150 L720 110 L850 158 L980 92 L1090 134 L1200 104 V240 H0 Z"/>
+    <path fill="rgba(4,14,20,.55)" d="M0 206 L160 158 L290 190 L430 132 L560 188 L700 168 L860 208 L1010 164 L1200 196 V240 H0 Z"/>
+  </svg>
+  <svg class="works" id="works" viewBox="0 0 760 800"></svg>
+  <div class="ground"></div>
 </div>
 <div class="scene eid" aria-hidden="true">
   <div class="radar"><div class="sweep"></div><i class="blip" style="left:62%;top:30%"></i><i class="blip" style="left:28%;top:58%;animation-delay:1.6s"></i><i class="blip" style="left:70%;top:68%;animation-delay:3.1s"></i></div>
@@ -342,18 +374,22 @@ footer small{display:block;margin-top:44px;opacity:.65;font-size:13px}
     <div><h2>Experience</h2><p class="hint">Open a role for the details.</p></div>
     <ol class="jobs">
       <li class="job">
+        <button class="job-h" aria-expanded="false" aria-controls="j-4" data-scene="site"><span class="when">Sep – Nov 2026</span><h3>Project Management intern<span class="org">MCV – Marpe Cabo Verde, Praia, Cape Verde</span></h3><span class="plus" aria-hidden="true"></span></button>
+        <div class="job-b" id="j-4"><div><ul><li>Managed construction projects, following up on planning, progress and on-site execution.</li><li>Supported the digitalisation of internal processes with AI tools, including a web app to organise and track project tasks.</li></ul></div></div>
+      </li>
+      <li class="job">
         <button class="job-h" aria-expanded="false" aria-controls="j-1" data-scene="eid"><span class="when">2024 – 2026</span><h3>Software Engineer<span class="org">EID S.A., naval communications</span></h3><span class="plus" aria-hidden="true"></span></button>
-        <div class="job-b" id="j-1"><div><ul><li>Developed naval communication systems in C/C++ for embedded systems.</li><li>Worked with IPC, TCP/IP and other transport-layer protocols.</li></ul></div></div>
+        <div class="job-b" id="j-1"><div><ul><li>Developed naval communication systems in C/C++ for embedded systems.</li><li>Worked with IPC, TCP/IP and other transport-layer protocols.</li><li>Planned and tracked development tasks in Jira as part of the engineering team.</li></ul></div></div>
       </li>
       <li class="job">
         <button class="job-h" aria-expanded="false" aria-controls="j-2" data-scene="exact"><span class="when">Feb – Mar 2021</span><h3>Quality Engineer intern<span class="org">Exact Systems Group</span></h3><span class="plus" aria-hidden="true"></span></button>
-        <div class="job-b" id="j-2"><div><ul><li>Resident engineering support for a client, coordinating with suppliers and product recipients.</li><li>Helped cut sorting and rework costs.</li></ul></div></div>
+        <div class="job-b" id="j-2"><div><ul><li>Performed quality control of automotive parts and coordinated the inspection technicians.</li></ul></div></div>
       </li>
       <li class="job">
         <button class="job-h" aria-expanded="false" aria-controls="j-3" data-scene="uni"><span class="when">2019 – 2026</span><h3>Integrated Master's, Electrotechnical and Computer Engineering<span class="org">NOVA School of Science and Technology, with an Erasmus semester in Palermo, Italy</span></h3><span class="plus" aria-hidden="true"></span></button>
         <div class="job-b" id="j-3"><div>
           <ul><li>Dissertation: NOVA-HDL-Assist, a RAG assistant for VHDL editing.</li></ul>
-          <div class="erasmus"><span class="it" aria-hidden="true"><i></i><i></i><i></i></span><div><b>Erasmus exchange semester</b><span class="where">Università degli Studi di Palermo, Italy</span><p>Worked on projects with students from different countries and academic fields. It taught me to adapt fast and solve problems creatively with people who think differently.</p></div></div>
+          <div class="erasmus"><span class="it" aria-hidden="true"><i></i><i></i><i></i></span><div><b>Erasmus exchange semester</b><span class="where">Università degli Studi di Palermo, Italy, 2022 – 2023</span><p>Worked on projects with students from different countries and academic fields. It taught me to adapt fast and solve problems creatively with people who think differently.</p></div></div>
         </div></div>
       </li>
           <li class="job">
@@ -416,7 +452,7 @@ footer small{display:block;margin-top:44px;opacity:.65;font-size:13px}
 
 <script>
 {
-const T="Master thesis (NOVA-HDL-Assist)",E="Software Engineer at EID",D="Degree at NOVA FCT";
+const T="Master thesis (NOVA-HDL-Assist)",E="Software Engineer at EID",D="Degree at NOVA FCT",M="Project Management intern at MCV",P="Personal project: Treino do Pai";
 const SK=[
   {g:"AI and LLMs",items:[
     ["RAG pipelines",[T],"Designed a hierarchical two-phase retrieval pipeline."],
@@ -424,21 +460,28 @@ const SK=[
     ["Prompt engineering",[T],"Used together with LLM integration in the thesis assistant."],
     ["ChromaDB",[T],"Two-collection vector store for sections and chunks."],
     ["Embeddings",[T],"Asymmetric query and document embeddings."],
-    ["LLM-as-judge",[T],"Evaluation workflow used for hyperparameter calibration."]]},
+    ["LLM-as-judge",[T],"Evaluation workflow used for hyperparameter calibration."],
+    ["Hugging Face",[],""],["OpenAI and Anthropic APIs",[],""]]},
   {g:"Engineering",items:[
     ["Python",[T],"Retrieval backend, chunking pipeline and evaluation."],
     ["Flask",[T],"Backend API for the assistant."],
     ["C / C++",[E],"Naval communication systems for embedded platforms."],
     ["TCP/IP and IPC",[E],"Transport-layer protocols and inter-process communication."],
     ["VHDL",[T,D],"The thesis assistant works inside a VHDL template editor."],
-    ["SQL",[],""],["FastAPI",[],""],["Docker",[],""],["JavaScript",[],""],
-    ["Next.js and React",["Personal project: Treino do Pai"],"Static, mobile-first web app with a page per workout."],
-    ["TypeScript",["Personal project: Treino do Pai"],"Typed workout data and app logic."],
-    ["Tailwind CSS",["Personal project: Treino do Pai"],"All of the app's styling."]]},
+    ["SQL",[],""],["FastAPI",[],""],["JavaScript",[],""],["HTML/CSS",[],""],
+    ["Next.js and React",[P],"Static, mobile-first web app with a page per workout."],
+    ["TypeScript",[P],"Typed workout data and app logic."],
+    ["Tailwind CSS",[P],"All of the app's styling."]]},
+  {g:"Tools and deployment",items:[
+    ["Git and GitHub",[P],"The code is on GitHub, and every push deploys the app."],
+    ["Vercel",[P],"Hosting and automatic deployment."],
+    ["Docker",[],""],
+    ["Jira",[E],"Planning and tracking development tasks with the engineering team."]]},
   {g:"Also",items:[
-    ["I2C and USB",[],""],["Matlab",[],""],["OutSystems",[],""],
+    ["Construction project management",[M],"Follow-up of planning, progress and on-site execution."],
+    ["Process digitalisation",[M],"AI tools for internal processes, including a web app to organise and track project tasks."],
     ["Event operations",["Co-owner and COO at L'Avenue Experience"],"Planning, suppliers and budgets for events of up to 3,000 people."],
-    ["English and Portuguese",[],"Proficient in both."]]}
+    ["English and Portuguese",[],"Portuguese is my native language. English at C1 level."]]}
 ];
 const $=id=>document.getElementById(id);
 $("groups").innerHTML=SK.map((g,gi)=>`<div class="group"><h3>${g.g}</h3><div class="chips">${g.items.map((s,si)=>`<button type="button" class="chip" aria-pressed="false" data-k="${gi}-${si}">${s[0]}</button>`).join("")}</div></div>`).join("");
@@ -475,6 +518,37 @@ show(0,0);
   out+=paths.map(p=>`<circle class="pad" cx="${Math.round(p[1])}" cy="${Math.round(p[2])}" r="5"/>`).join("");
   out+=chips.map(c=>`<rect class="chipbox" x="${c[0]}" y="${c[1]}" width="${c[2]}" height="${c[3]}" rx="6"/>`).join("");
   svg.innerHTML=out;
+}
+
+/* tower crane and building for the construction scene */
+{
+  const line=(d,c="")=>`<path class="${c}" d="${d}"/>`;
+  let mast="",jib="",out="";
+  for(let y=152;y<800;y+=36){const b=Math.min(y+36,800);mast+=`M300 ${y}H330M300 ${y}L330 ${b}M330 ${y}L300 ${b}`}
+  for(let x=330;x<730;x+=25)jib+=`M${x} 150L${x+12.5} 130L${x+25} 150`;
+  /* floors 0-5 are built, 6-7 are still on the drawing */
+  const F=62,X=[410,480,550,620,690];
+  for(let f=0;f<8;f++){
+    const base=800-f*F,top=base-F,built=f<6;
+    out+=built?`<rect class="slab" x="400" y="${top}" width="300" height="9"/>`:line(`M400 ${top}H700`,"plan");
+    out+=line(X.map(x=>`M${x} ${built?top+9:top}V${base}`).join(""),built?"":"plan");
+    if(built&&f<4)out+=line(X.slice(0,-1).map(x=>`M${x+16} ${top+22}h38v26h-38z`).join(""),"thin");
+  }
+  /* scaffolding */
+  let sc="M712 800V366M736 800V366";
+  for(let y=366;y<800;y+=62)sc+=`M700 ${y}H740M712 ${y}L736 ${Math.min(y+62,800)}`;
+  out+=line(sc,"thin");
+  /* rebar waiting for the next floor */
+  out+=line(X.map(x=>`M${x-4} 428v-16M${x+4} 428v-16`).join(""));
+  /* dimension line */
+  out+=line("M372 800V304M364 800h16M364 428h16M364 304h16","thin");
+  /* crane */
+  out+=line(mast,"thin")+line("M300 800V150M330 800V150M280 800H350");
+  out+=line(jib,"thin")+line("M130 150H730M330 130H718L730 150M300 130H130V150M300 150L315 66L330 150M315 66L600 130M315 66L150 130");
+  out+=`<rect class="slab" x="136" y="150" width="58" height="44"/><rect class="slab" x="332" y="152" width="30" height="34" rx="3"/>`;
+  out+=`<circle class="lamp" cx="315" cy="60" r="5"/><circle class="lamp" cx="730" cy="140" r="4"/>`;
+  out+=`<g class="trolley"><path d="M-14 152H14"/><g class="sway"><path d="M0 152V208M0 208L-34 230M0 208L34 230"/><rect class="load" x="-44" y="230" width="88" height="12" rx="2"/></g></g>`;
+  $("works").innerHTML=out;
 }
 
 /* tabs */
